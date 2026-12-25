@@ -11,6 +11,7 @@ import ma.formations.multiconnector.service.ITransactionService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 import java.util.List;
 
@@ -18,18 +19,20 @@ import java.util.List;
 @AllArgsConstructor
 @RestController
 @RequestMapping("/api/rest/transaction")
-@CrossOrigin("http://localhost:3000/")
+@PreAuthorize("hasRole('CLIENT')")
 public class TransactionRestController {
 
     private ITransactionService transactionService;
     private CommonTools commonTools;
 
     @PostMapping("/create")
+    @PreAuthorize("hasAuthority('ADD_WIRED_TRANSFER')")
     public ResponseEntity<AddWirerTransferResponse> addWirerTransfer(@Valid @RequestBody AddWirerTransferRequest dto) {
         return new ResponseEntity<>(transactionService.wiredTransfer(dto), HttpStatus.CREATED);
     }
 
     @GetMapping
+    @PreAuthorize("hasAuthority('GET_TRANSACTIONS')")
     public List<TransactionDto> getTransactions(GetTransactionListRequest dto) {
         return transactionService.getTransactions(dto);
     }

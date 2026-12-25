@@ -30,14 +30,36 @@ public class BankAccountServiceImpl implements IBankAccountService {
 
     @Override
     public AddBankAccountResponse saveBankAccount(AddBankAccountRequest dto) {
+
+        // Récupérer directement le client depuis la base de données
+        Customer customerP = customerRepository
+                .findByIdentityRef(dto.getCustomerIdentityRef())
+                .orElseThrow(() -> new BusinessException(
+                        String.format(
+                                "No customer with the identity: %s exist",
+                                dto.getCustomerIdentityRef()
+                        )
+                ));
+
+        // Construire le compte bancaire
         BankAccount bankAccount = modelMapper.map(dto, BankAccount.class);
-        Customer customerP = customerRepository.findByIdentityRef(bankAccount.getCustomer().getIdentityRef()).orElseThrow(
-                () -> new BusinessException(String.format("No customer with the identity: %s exist", dto.getCustomerIdentityRef())));
+
         bankAccount.setAccountStatus(AccountStatus.OPENED);
         bankAccount.setCustomer(customerP);
         bankAccount.setCreatedAt(new Date());
-        AddBankAccountResponse response = modelMapper.map(bankAccountRepository.save(bankAccount), AddBankAccountResponse.class);
-        response.setMessage(String.format("RIB number [%s] for the customer [%s] has been successfully created", dto.getRib(), dto.getCustomerIdentityRef()));
+
+        // Enregistrer le compte bancaire
+        AddBankAccountResponse response = modelMapper.map(
+                bankAccountRepository.save(bankAccount),
+                AddBankAccountResponse.class
+        );
+
+        response.setMessage(String.format(
+                "RIB number [%s] for the customer [%s] has been successfully created",
+                dto.getRib(),
+                dto.getCustomerIdentityRef()
+        ));
+
         return response;
     }
 

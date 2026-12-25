@@ -5,7 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import ma.formations.multiconnector.dtos.bankaccount.BankAccountDto;
-import ma.formations.multiconnector.dtos.user.UserDto;
+import ma.formations.multiconnector.dtos.user.UserVo;
 
 @NoArgsConstructor
 @AllArgsConstructor
@@ -17,5 +17,5 @@ public class TransactionDto {
     private String transactionType;
     private Double amount;
     private BankAccountDto bankAccount;
-    private UserDto user;
+    private UserVo user;
 }

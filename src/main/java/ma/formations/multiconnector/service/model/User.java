@@ -4,7 +4,9 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import ma.formations.multiconnector.service.model.BankAccountTransaction;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -13,18 +15,32 @@ import java.util.List;
 @Data
 @Inheritance(strategy = InheritanceType.JOINED)
 public class User {
+
     @Id
     @GeneratedValue
     protected Long id;
+
     protected String username;
     protected String firstname;
     protected String lastname;
 
+    private String password;
+
     @OneToMany(mappedBy = "user")
     private List<BankAccountTransaction> bankAccountTransactionList;
 
+    @ManyToMany(cascade = CascadeType.ALL)
+    @JoinTable(name = "USER_ROLE")
+    private List<Role> authorities = new ArrayList<>();
+
+    private boolean enabled;
+    private boolean accountNonExpired;
+    private boolean credentialsNonExpired;
+    private boolean accountNonLocked;
+
+    private String email;
+
     public User(String username) {
         this.username = username;
-
     }
 }
