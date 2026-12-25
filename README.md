@@ -1,5 +1,7 @@
-# bank-service-multi-connector
+# Bank Service Multi-Connector JWT
 [![Java CI with Maven](https://github.com/BilalElakry/bank-service-multi-connecteur-jwt/actions/workflows/ci.yml/badge.svg)](https://github.com/BilalElakry/bank-service-multi-connecteur-jwt/actions/workflows/ci.yml)
+
+An educational banking backend implementing stateless JWT authentication and Role-Based Access Control (RBAC) using Spring Boot 4 and Spring Security 7.
 
 Implement a Micro-service with Spring Boot with the 03 layers:
 - Data Access Layer: with Spring Data JPA.
@@ -22,10 +24,6 @@ We will take the same model that we implemented in workshop https://github.com/a
 - Make transfers from one account to another account.
 
   ![image](https://github.com/abbouformations/bank-service-graphql/assets/135717843/d65afbd0-4b65-4445-b01e-1e8fde02e123)
-
-# Bank Service Multi-Connector JWT
-
-An educational banking backend implementing stateless JWT authentication and Role-Based Access Control (RBAC) using Spring Boot 4 and Spring Security 7.
 
 ## Features
 
